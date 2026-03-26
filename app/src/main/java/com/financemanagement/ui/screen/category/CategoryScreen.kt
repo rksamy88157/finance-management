@@ -105,7 +105,7 @@ fun CategoryCard(category: Category, onEdit: () -> Unit, onDelete: () -> Unit) {
                 Column {
                     Text(text = category.name, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
                     Text(
-                        text = category.type.name.lowercase().replaceFirstChar { it.uppercase() },
+                        text = category.type.name.lowercase(java.util.Locale.getDefault()).replaceFirstChar { it.uppercaseChar() },
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -153,7 +153,7 @@ fun AddEditCategoryDialog(
                         FilterChip(
                             selected = selectedType == type,
                             onClick = { selectedType = type },
-                            label = { Text(type.name.lowercase().replaceFirstChar { it.uppercase() }) }
+                            label = { Text(type.name.lowercase(java.util.Locale.getDefault()).replaceFirstChar { it.uppercaseChar() }) }
                         )
                     }
                 }

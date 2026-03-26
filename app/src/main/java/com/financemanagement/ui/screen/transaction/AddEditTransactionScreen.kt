@@ -61,7 +61,7 @@ fun AddEditTransactionScreen(
                     FilterChip(
                         selected = uiState.selectedType == type,
                         onClick = { viewModel.updateType(type) },
-                        label = { Text(type.name.lowercase().replaceFirstChar { it.uppercase() }) },
+                        label = { Text(type.name.lowercase(java.util.Locale.getDefault()).replaceFirstChar { it.uppercaseChar() }) },
                         modifier = Modifier.weight(1f)
                     )
                 }

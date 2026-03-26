@@ -19,7 +19,7 @@ data class BudgetWithSpending(
     val category: Category?,
     val spent: Double
 ) {
-    val progress: Float get() = if (budget.amount > 0) (spent / budget.amount).toFloat().coerceIn(0f, 1f) else 0f
+    val progress: Float get() = if (budget.amount > 0) (spent / budget.amount).toFloat().coerceAtLeast(0f) else 0f
     val remaining: Double get() = budget.amount - spent
 }
 

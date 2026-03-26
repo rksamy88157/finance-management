@@ -108,7 +108,7 @@ fun BudgetCard(
             }
             Spacer(modifier = Modifier.height(8.dp))
             LinearProgressIndicator(
-                progress = { budgetWithSpending.progress },
+                progress = { budgetWithSpending.progress.coerceAtMost(1f) },
                 modifier = Modifier.fillMaxWidth(),
                 color = progressColor
             )
