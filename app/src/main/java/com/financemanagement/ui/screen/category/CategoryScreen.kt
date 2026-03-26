@@ -13,13 +13,13 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.financemanagement.data.model.Category
 import com.financemanagement.data.model.TransactionType
 import com.financemanagement.ui.theme.ExpenseRed
+import com.financemanagement.ui.theme.parseColor
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -88,7 +88,7 @@ fun CategoryScreen(viewModel: CategoryViewModel = hiltViewModel()) {
 
 @Composable
 fun CategoryCard(category: Category, onEdit: () -> Unit, onDelete: () -> Unit) {
-    val color = try { Color(android.graphics.Color.parseColor(category.colorHex)) } catch (e: Exception) { MaterialTheme.colorScheme.primary }
+    val color = parseColor(category.colorHex)
     Card(modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier.padding(16.dp).fillMaxWidth(),

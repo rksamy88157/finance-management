@@ -38,8 +38,8 @@ class BudgetViewModel @Inject constructor(
 ) : ViewModel() {
 
     private val calendar = Calendar.getInstance()
-    val currentMonth = calendar.get(Calendar.MONTH) + 1
-    val currentYear = calendar.get(Calendar.YEAR)
+    private val currentMonth = calendar.get(Calendar.MONTH) + 1
+    private val currentYear = calendar.get(Calendar.YEAR)
 
     private val startOfMonth: Long get() {
         val cal = Calendar.getInstance()
